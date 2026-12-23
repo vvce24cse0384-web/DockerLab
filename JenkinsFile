@@ -21,8 +21,8 @@ pipeline{
                 withCredentials([
                     usernamePassword(
                         credentialsId:"dockerlab-creds",
-                        usernameVariable:USER
-                        passwordVariable:PASS
+                        usernameVariable:"USER"
+                        passwordVariable:"PASS"
                     )
                 ])
                 {
