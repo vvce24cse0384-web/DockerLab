@@ -1,0 +1,38 @@
+pipeline{
+    agent any
+    environment
+    {
+        IMAGE='abhaychandrik1729/devops-lab'
+    }
+
+    stages{
+        stage('BUILD')
+        {
+            steps
+            {
+                bat 'docker build -t %IMAGE%:latest'
+            }
+        }
+
+        stage('PUSH')
+        {
+            steps
+            {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId:dockerhub-creds,
+                        usernameVariable:USER
+                        passwordVariable:PASS
+                    )
+                ])
+                {
+                    bat '''
+                    docker login -u %USER% --password-stdin
+                    docker push abhaychandrik1729/%IMAGE%:latest
+                    docker logout
+                    '''
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,3 @@
+FROM nginx:alpine
+COPY index.html /use/local/nginx/html/
+EXPOSE 80
