@@ -2,6 +2,7 @@ pipeline {
     agent any
     environment {
         IMAGE = 'abhaychandrik1729/devops-lab'
+        PATH = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
